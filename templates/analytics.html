@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>EVOFLEET IQ - Analytics</title>
+
+    <!-- Main stylesheet -->
+    <link rel="stylesheet" href="/static/css/styles.css">
+
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<h1>EVOFLEET IQ - Fuel Analytics</h1>
+
+<p>
+This page summarizes fuel usage, cost, and efficiency per vehicle.
+</p>
+
+{% if analytics_data %}
+
+<!-- ================================================= --
+<!-- Analytics Table (Totals + Intelligence Metrics) 
+<!-- ================================================= -->
+<table border="1" cellpadding="8">
+    <tr>
+        <th>Vehicle</th>
+        <th>Plate</th>
+        <th>Total Fuel (Liters)</th>
+        <th>Total Cost</th>
+        <th>Fuel Entries</th>
+        <th>Distance (km)</th>
+        <th>Efficiency (km/L)</th>
+        <th>Cost per km</th>
+    </tr>
+
+    {% for item in analytics_data %}
+    <tr>
+        <td>{{ item.vehicle_name }}</td>
+        <td>{{ item.plate }}</td>
+        <td>{{ item.total_liters }}</td>
+        <td>{{ item.total_cost }}</td>
+        <td>{{ item.fuel_entries }}</td>
+        <td>{{ item.distance_traveled }}</td>
+        <td>{{ item.fuel_efficiency }}</td>
+        <td>{{ item.cost_per_km }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+<!-- ================================================= -->
+<!-- Chart Section -->
+<!-- ================================================= -->
+<h2>Fuel Cost per Vehicle</h2>
+
+<canvas id="fuelCostChart" width="400" height="200"></canvas>
+
+<!-- ================================================= -->
+<!-- Chart Script -->
+<!-- ================================================= -->
+<script>
+    // --------------------------------------------
+    // Data passed from Flask (Jinja → JavaScript)
+    // --------------------------------------------
+    const labels = {{ chart_labels | tojson }};
+    const costs = {{ chart_costs | tojson }};
+
+    // --------------------------------------------
+    // Create bar chart using Chart.js
+    // --------------------------------------------
+    const ctx = document.getElementById('fuelCostChart').getContext('2d');
+
+    new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: labels,
+            datasets: [{
+                label: 'Total Fuel Cost',
+                data: costs,
+                borderWidth: 1
+            }]
+        },
+        options: {
+            responsive: true,
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    title: {
+                        display: true,
+                        text: 'Cost'
+                    }
+                }
+            }
+        }
+    });
+</script>
+
+{% else %}
+<p>No analytics data available.</p>
+{% endif %}
+
+</body>
+</html>

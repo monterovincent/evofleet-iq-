@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>EVOFLEET IQ</title>
+
+    <!-- Main stylesheet -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+
+<body>
+
+    <!-- ============================= -->
+    <!-- App Header -->
+    <!-- ============================= -->
+    <header>
+        <h1>EVOFLEET IQ</h1>
+        <p>Fleet Fuel Tracking & Intelligence Dashboard</p>
+    </header>
+
+    <!-- ============================= -->
+    <!-- Navigation -->
+    <!-- ============================= -->
+    <nav>
+        <a href="{{ url_for('home') }}">Home</a> |
+        <a href="{{ url_for('vehicles') }}">Vehicles</a> |
+        <a href="{{ url_for('fuel_logs') }}">Fuel Logs</a> |
+        <a href="{{ url_for('analytics') }}">Analytics</a>
+    </nav>
+
+    <hr>
+
+    <!-- ============================= -->
+    <!-- Flash Messages (Phase 8C) -->
+    <!-- ============================= -->
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            <ul class="flash-messages">
+                {% for message in messages %}
+                    <li>{{ message }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+    {% endwith %}
+
+    <!-- ============================= -->
+    <!-- Reset Data Button (Phase 8B) -->
+    <!-- ============================= -->
+    <section class="danger-zone">
+        <form action="{{ url_for('reset_data') }}" method="POST"
+              onsubmit="return confirm(' Are you sure? This will delete ALL vehicle and fuel data.')">
+            <button type="submit" class="danger-btn">
+                Reset All Data
+            </button>
+        </form>
+    </section>
+
+    <!-- ============================= -->
+    <!-- Main JS -->
+    <!-- ============================= -->
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+
+</body>
+</html>

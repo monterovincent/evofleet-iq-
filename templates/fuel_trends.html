@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>EVOFLEET IQ - Fuel Cost Trends</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<h1>EVOFLEET IQ - Fuel Cost Over Time</h1>
+
+{% if vehicle %}
+<p>
+Showing fuel cost trend for vehicle:
+<strong>{{ vehicle.name }}</strong> ({{ vehicle.plate }})
+</p>
+
+<!-- Line chart canvas -->
+<canvas id="fuelTrendChart" width="400" height="200"></canvas>
+
+<script>
+    // --------------------------------------------
+    // Data passed from Flask (already sorted by date)
+    // --------------------------------------------
+    const dates = {{ dates | tojson }};
+    const costs = {{ costs | tojson }};
+
+    // --------------------------------------------
+    // Create line chart
+    // --------------------------------------------
+    const ctx = document.getElementById("fuelTrendChart").getContext("2d");
+
+    new Chart(ctx, {
+        type: "line",
+        data: {
+            labels: dates,
+            datasets: [{
+                label: "Fuel Cost Over Time",
+                data: costs,
+                fill: false,
+                tension: 0.2,
+                borderWidth: 2
+            }]
+        },
+        options: {
+            responsive: true,
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    title: {
+                        display: true,
+                        text: "Cost"
+                    }
+                },
+                x: {
+                    title: {
+                        display: true,
+                        text: "Date"
+                    }
+                }
+            }
+        }
+    });
+</script>
+
+{% else %}
+<p>No vehicle data available.</p>
+{% endif %}
+
+</body>
+</html>

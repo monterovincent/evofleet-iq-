@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>EVOFLEET IQ - Vehicles</title>
+  <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body>
+
+  <!-- Page Title -->
+  <h1>EVOFLEET IQ - Vehicle List</h1>
+
+  <!-- ----------------------------------------------------------
+       Vehicle Form
+       When user clicks submit, it sends a POST request to /vehicles
+       ---------------------------------------------------------- -->
+  <h2>Add a New Vehicle</h2>
+  <form method="POST">
+
+    <!-- Vehicle Name -->
+    <label>Vehicle Name (e.g., Unit 12):</label><br>
+    <input type="text" name="name" required><br><br>
+
+    <!-- License Plate -->
+    <label>License Plate:</label><br>
+    <input type="text" name="plate" required><br><br>
+
+    <!-- Make -->
+    <label>Make:</label><br>
+    <input type="text" name="make"><br><br>
+
+    <!-- Model -->
+    <label>Model:</label><br>
+    <input type="text" name="model"><br><br>
+
+    <!-- Year -->
+    <label>Year:</label><br>
+    <input type="number" name="year"><br><br>
+
+    <!-- Odometer -->
+    <label>Current Odometer (km):</label><br>
+    <input type="number" step="0.1" name="current_odometer"><br><br>
+
+    <button type="submit">Add Vehicle</button>
+  </form>
+
+  <hr>
+
+  <!-- ----------------------------------------------------------
+       Vehicle List Table
+       Shows all vehicles in the database
+       ---------------------------------------------------------- -->
+  <h2>Saved Vehicles</h2>
+
+  {% if vehicles %}
+    <table border="1" cellpadding="8">
+      <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Plate</th>
+        <th>Make</th>
+        <th>Model</th>
+        <th>Year</th>
+        <th>Odometer</th>
+      </tr>
+
+      <!-- Loop through vehicles passed from Flask -->
+      {% for v in vehicles %}
+      <tr>
+        <td>{{ v.id }}</td>
+        <td>{{ v.name }}</td>
+        <td>{{ v.plate }}</td>
+        <td>{{ v.make }}</td>
+        <td>{{ v.model }}</td>
+        <td>{{ v.year }}</td>
+        <td>{{ v.current_odometer }}</td>
+      </tr>
+      {% endfor %}
+    </table>
+  {% else %}
+    <p>No vehicles added yet.</p>
+  {% endif %}
+
+</body>
+</html>

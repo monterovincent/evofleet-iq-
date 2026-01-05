@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>EVOFLEET IQ - Fuel Logs</title>
+    <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body>
+
+<h1>EVOFLEET IQ - Fuel Logs</h1>
+
+<!-- --------------------------------------------------------
+     Fuel Log Form
+     Allows user to select a vehicle and enter fuel details
+     -------------------------------------------------------- -->
+<h2>Add Fuel Log</h2>
+
+<form method="POST">
+
+    <!-- Vehicle Dropdown -->
+    <label>Select Vehicle:</label><br>
+    <select name="vehicle_id" required>
+        <option value="">-- Select Vehicle --</option>
+
+        <!-- Loop through vehicles passed from Flask -->
+        {% for vehicle in vehicles %}
+            <option value="{{ vehicle.id }}">
+                {{ vehicle.name }} ({{ vehicle.plate }})
+            </option>
+        {% endfor %}
+    </select><br><br>
+
+    <!-- Date -->
+    <label>Date:</label><br>
+    <input type="date" name="date" required><br><br>
+
+    <!-- Odometer -->
+    <label>Odometer Reading (km):</label><br>
+    <input type="number" step="0.1" name="odometer" required><br><br>
+
+    <!-- Liters -->
+    <label>Fuel Amount (liters):</label><br>
+    <input type="number" step="0.1" name="liters" required><br><br>
+
+    <!-- Cost -->
+    <label>Total Cost:</label><br>
+    <input type="number" step="0.01" name="cost" required><br><br>
+
+    <button type="submit">Add Fuel Log</button>
+</form>
+
+<hr>
+
+<!-- --------------------------------------------------------
+     Fuel Logs Table
+     Shows fuel logs and their linked vehicle
+     -------------------------------------------------------- -->
+<h2>Fuel Log History</h2>
+
+{% if fuel_logs %}
+<table border="1" cellpadding="8">
+    <tr>
+        <th>Vehicle</th>
+        <th>Date</th>
+        <th>Odometer</th>
+        <th>Liters</th>
+        <th>Cost</th>
+    </tr>
+
+    {% for log in fuel_logs %}
+    <tr>
+        <td>{{ log.vehicle.name }}</td>
+        <td>{{ log.date }}</td>
+        <td>{{ log.odometer }}</td>
+        <td>{{ log.liters }}</td>
+        <td>{{ log.cost }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% else %}
+<p>No fuel logs recorded yet.</p>
+{% endif %}
+
+</body>
+</html>
